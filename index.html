@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platsch ist umgezogen</title>
+<link rel="canonical" href="https://axsel1-eins.github.io/platsch/">
+<meta http-equiv="refresh" content="3; url=../platsch/">
+<style>body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; padding: 24px; box-sizing: border-box; font: 600 18px/1.5 system-ui, sans-serif; background: #1b0f45; color: #fff; } a { color: #ffd23e; }</style>
+</head>
+<body>
+<p>Platsch ist umgezogen.<br><a id="neu" href="../platsch/">Weiter zur neuen Adresse</a></p>
+<script>
+// Was hinter der Adresse steht (geteilte Level und Duelle), kommt mit
+const neu = '../platsch/' + location.search + location.hash; document.getElementById('neu').href = neu;
+const weiter = () => location.replace(neu);
+// die alte Offline-Fassung abmelden, damit sie niemanden hier festhält
+const alt = navigator.serviceWorker ? navigator.serviceWorker.getRegistration('./').then(r => r && r.unregister()).catch(() => {}) : Promise.resolve();
+Promise.race([alt, new Promise(f => setTimeout(f, 1200))]).then(weiter);
+</script>
+</body>
+</html>
